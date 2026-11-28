@@ -1,25 +1,21 @@
 
 package counter;
 
-/**
- * WordProcessor implementation of the Counter interface.
- */
 public class WordProcessor implements Counter {
 
-    // STEP 3.1: Encapsulated fallback state
     private String text = "";
 
-    // STEP 3.2: Getter
+    // Getter
     public String getText() {
-        return text;
+        return this.text;
     }
 
-    // STEP 3.2: Setter
+    // Setter
     public void setText(String text) {
         this.text = text;
     }
 
-    // STEP 2.1 and STEP 3.3: Count words
+    // Count words
     @Override
     public int countWords(String sentence) {
 
@@ -27,14 +23,14 @@ public class WordProcessor implements Counter {
             sentence = this.text;
         }
 
-        if (sentence.isEmpty()) {
+        if (sentence.trim().isEmpty()) {
             return 0;
         }
 
-        return sentence.split(" ").length;
+        return sentence.trim().split("\\s+").length;
     }
 
-    // STEP 2.2 and STEP 3.3: Count letters
+    // Count letters
     @Override
     public int countLetters(String sentence) {
 
@@ -42,18 +38,18 @@ public class WordProcessor implements Counter {
             sentence = this.text;
         }
 
-        int letters = 0;
+        int count = 0;
 
         for (int i = 0; i < sentence.length(); i++) {
             if (Character.isLetter(sentence.charAt(i))) {
-                letters++;
+                count++;
             }
         }
 
-        return letters;
+        return count;
     }
 
-    // STEP 2.3 and STEP 3.3: Get total length
+    // Get string length
     @Override
     public int getLength(String sentence) {
 
